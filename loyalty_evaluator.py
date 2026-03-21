@@ -1,4 +1,3 @@
-cat > loyalty_evaluator.py << 'EOF'
 import streamlit as st
 import pandas as pd
 
@@ -92,4 +91,5 @@ col3.metric("Top Score", f"{df['total_loyalty_score'].max():.1f}")
 
 csv_data = df.to_csv(index=False).encode('utf-8')
 st.download_button("↓ Download ranked list (CSV)", csv_data, file_name="loyalty_ranked_customers.csv", mime="text/csv")
-EOF
+
+st.caption("Green rows = customers worth prioritizing right now")
